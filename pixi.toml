@@ -1,0 +1,37 @@
+[workspace]
+name = "dyck-transformers"
+version = "0.1.0"
+description = "LAB4 experiments on Transformers and Dyck languages"
+channels = ["conda-forge"]
+platforms = ["osx-arm64"]
+
+[dependencies]
+python = ">=3.12,<3.13"
+pytorch = ">=2.4"
+numpy = ">=2.0"
+scikit-learn = ">=1.5"
+matplotlib = ">=3.9"
+tqdm = ">=4.66"
+
+[tasks]
+smoke-data = "python experiments/generate_data.py --train-size 500 --dev-size 100 --test-size 100 --ood-size 120"
+smoke-detect = "python experiments/train_detect.py --epochs 1 --batch-size 64 --d-model 64 --layers 4"
+smoke-correct = "python experiments/train_correct.py --epochs 1 --batch-size 64 --d-model 64 --layers 4"
+smoke = { depends-on = ["smoke-data", "smoke-detect", "smoke-correct"] }
+
+data = "python experiments/generate_data.py"
+train-detect = "python experiments/train_detect.py --epochs 10 --batch-size 128 --layers 4"
+train-correct = "python experiments/train_correct.py --epochs 10 --batch-size 128 --layers 4"
+eval-correct = "python experiments/evaluate_correct.py"
+baseline-test = "python experiments/evaluate_baseline.py --split test.csv"
+baseline-ood = "python experiments/evaluate_baseline.py --split ood.csv"
+baseline-plot = "python experiments/plot_baseline_comparison.py"
+ood = "python experiments/evaluate_ood.py"
+finetune-n5 = "python experiments/fine_tune_n5.py"
+attention = "python experiments/attention_analysis.py --n 100"
+attention-errors = "python experiments/attention_errors.py --n 100"
+attention-rollout = "python experiments/attention_rollout.py --n 500"
+attention-single = "python experiments/attention_single_example.py"
+probes = "python experiments/probing.py"
+probe-errors = "python experiments/probe_errors.py"
+curriculum = "python experiments/train_curriculum.py --examples-per-depth 50000 --epochs-per-depth 2"

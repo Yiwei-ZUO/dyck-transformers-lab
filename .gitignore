@@ -1,0 +1,12 @@
+.pixi/
+.mplconfig/
+__pycache__/
+*.pyc
+dyck_transformers/__pycache__/
+.DS_Store
+.Rhistory
+
+# Generated experiment artifacts
+data/
+runs/
+plots/
